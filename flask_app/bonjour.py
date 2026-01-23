@@ -52,3 +52,12 @@ def update_student(id):
     data = request.get_json()
     student.update(data) #mettre à jour la data
     return jsonify(student), 201
+
+
+#Supprimer un etudiant using methods=['DELETE']
+
+@app.route('/students/<int:id>', methods=['DELETE'])
+def delete_student(id):
+    global students
+    students = [s for s in students if s['id'] != id]
+    return jsonify({"message" : "Etudiant supprimé"}), 200
